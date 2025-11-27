@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>smartlink</title>
+  <style>
+    body {
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('https://i.postimg.cc/qq7p9YJM/2025-1102-134600.gif') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px rgba(255,255,255,0.6);
+      z-index: 2;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      z-index: 2;
+    }
+
+    /* Efek partikel */
+    .particles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particles span {
+      position: absolute;
+      display: block;
+      width: 8px;
+      height: 8px;
+      background: rgba(255,255,255,0.8);
+      animation: float 8s linear infinite;
+      bottom: -20px;
+      border-radius: 50%;
+    }
+
+    .particles span:nth-child(odd) { background: rgba(255, 255, 0, 0.8); }
+    .particles span:nth-child(even) { background: rgba(0, 255, 255, 0.8); }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(0.5); opacity: 0; }
+    }
+
+    /* Tombol Play Interaktif dengan Efek Pelangi */
+    .play-button {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #8b00ff, #ff0000);
+      animation: rotateColors 3s linear infinite, pulse 1.5s infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      z-index: 2;
+    }
+
+    .play-button::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .play-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 60px rgba(255, 255, 255, 0.8);
+    }
+
+    .triangle {
+      position: relative;
+      width: 0;
+      height: 0;
+      border-left: 30px solid white;
+      border-top: 18px solid transparent;
+      border-bottom: 18px solid transparent;
+      z-index: 2;
+      filter: drop-shadow(0 0 5px rgba(255,255,255,0.9));
+    }
+
+    @keyframes rotateColors {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 25px rgba(255,255,255,0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(255,255,255,0.8); }
+      100% { transform: scale(1); box-shadow: 0 0 25px rgba(255,255,255,0.4); }
+    }
+
+    /* Responsif */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.4rem; }
+      p { font-size: 1rem; }
+      .play-button {
+        width: 90px;
+        height: 90px;
+      }
+      .triangle {
+        border-left: 20px solid white;
+        border-top: 12px solid transparent;
+        border-bottom: 12px solid transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles">
+    <span style="left:10%; animation-delay:0s;"></span>
+    <span style="left:25%; animation-delay:2s;"></span>
+    <span style="left:40%; animation-delay:4s;"></span>
+    <span style="left:55%; animation-delay:1s;"></span>
+    <span style="left:70%; animation-delay:3s;"></span>
+    <span style="left:85%; animation-delay:5s;"></span>
+    <span style="left:15%; animation-delay:6s;"></span>
+    <span style="left:60%; animation-delay:7s;"></span>
+  </div>
+
+  <h1 id="title">🎬 Video Eksklusif Untukmu!</h1>
+  <p id="desc">Klik tombol play di bawah untuk menonton videonya 👇</p>
+
+  <a href="https://www.effectivegatecpm.com/zc7k83gadi?key=a2aaa9032438814528349852c6c09702" target="_blank" style="text-decoration:none;">
+    <div class="play-button">
+      <div class="triangle"></div>
+    </div>
+  </a>
+
+  <script>
+    const lang = (navigator.language || navigator.userLanguage).toLowerCase();
+    const title = document.getElementById("title");
+    const desc = document.getElementById("desc");
+
+    if (lang.startsWith("id")) {
+      title.textContent = "🎬 Video Eksklusif Untukmu!";
+      desc.textContent = "Klik tombol play di bawah untuk menonton videonya 👇";
+    } else if (lang.startsWith("en")) {
+      title.textContent = "🎬 Exclusive Video For You!";
+      desc.textContent = "Click the play button below to watch the video 👇";
+    } else if (lang.startsWith("es")) {
+      title.textContent = "🎬 ¡Video Exclusivo Para Ti!";
+      desc.textContent = "Haz clic en el botón de reproducir para ver el video 👇";
+    } else if (lang.startsWith("fr")) {
+      title.textContent = "🎬 Vidéo Exclusive Pour Toi !";
+      desc.textContent = "Cliquez sur le bouton de lecture ci-dessous pour regarder la vidéo 👇";
+    } else if (lang.startsWith("ar")) {
+      title.textContent = "🎬 فيديو حصري لك!";
+      desc.textContent = "اضغط على زر التشغيل أدناه لمشاهدة الفيديو 👇";
+      document.body.dir = "rtl";
+    } else if (lang.startsWith("ja")) {
+      title.textContent = "🎬 あなたのための特別なビデオ！";
+      desc.textContent = "下の再生ボタンをクリックしてビデオを見る 👇";
+    } else {
+      title.textContent = "🎬 Exclusive Video For You!";
+      desc.textContent = "Click the play button below to watch the video 👇";
+    }
+  </script>
+
+  <!-- Histats Tracking Code -->
+  <script type="text/javascript">
+    var _Hasync = _Hasync || [];
+    _Hasync.push(['Histats.start', '1,4990264,4,0,0,0,00000000']);
+    _Hasync.push(['Histats.fasi', '1']);
+    _Hasync.push(['Histats.track_hits', '']);
+    (function() {
+      var hs = document.createElement('script');
+      hs.type = 'text/javascript';
+      hs.async = true;
+      hs.src = ('//s10.histats.com/js15_as.js');
+      (document.head || document.body).appendChild(hs);
+    })();
+  </script>
+
+  <noscript>
+    <a href="/" target="_blank">
+      <img src="//sstatic1.histats.com/0.gif?4992453&101" alt="hit counter" border="0">
+    </a>
+  </noscript>
+ 
+  <script type='text/javascript' src='//pl28053071.effectivegatecpm.com/98/30/a1/9830a120b7d0dd3f99b0b5c4cb5d99ac.js'></script>
+  
+</body>
+</html>
